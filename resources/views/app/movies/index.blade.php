@@ -5,7 +5,10 @@
 
         <hr class="my-8">
         <div id="app">
-            <poster-carousel :movies='@json($movies)'></poster-carousel>
+            <poster-carousel 
+                :movies='@json($movies)' 
+                base-url="{{ url('movies') }}">
+            </poster-carousel>
         </div>
         <hr class="my-8">
 
