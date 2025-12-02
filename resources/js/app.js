@@ -1,7 +1,13 @@
 import './bootstrap';
+import { createApp } from 'vue';
 
-import Alpine from 'alpinejs';
+// Importa el component
+import PosterCarousel from './components/PosterCarousel.vue';
 
-window.Alpine = Alpine;
+const app = createApp({});
 
-Alpine.start();
+// Registra el component
+app.component('poster-carousel', PosterCarousel);
+
+// Munta Vue
+app.mount('#app');

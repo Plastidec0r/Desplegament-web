@@ -3,6 +3,13 @@
 
         <h1 class="text-3xl font-bold mb-6">Llista de Pel·lícules</h1>
 
+        <hr class="my-8">
+        <div id="app">
+            <poster-carousel :movies='@json($movies)'></poster-carousel>
+        </div>
+        <hr class="my-8">
+
+
         @auth
             @if(auth()->user()->role === 'editor' || auth()->user()->role === 'admin')
                 <div class="flex items-center mb-6 gap-4">
