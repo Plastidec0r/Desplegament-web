@@ -23,7 +23,11 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 
 
-
+// rutes que només poden fer CRUD els editors o admins
+Route::middleware(['auth', 'role:editor|admin'])->group(function () {
+    Route::resource('movies', MovieController::class)->except(['index', 'show']); // si index és públic
+    Route::resource('actors', ActorController::class)->except(['index']);
+});
 
 // rutes accessibles per a qualsevol usuari autenticat
 Route::middleware(['auth'])->group(function () {
@@ -33,11 +37,7 @@ Route::middleware(['auth'])->group(function () {
     // si vols limitar la lectura també, elimina 'auth'
 });
 
-// rutes que només poden fer CRUD els editors o admins
-Route::middleware(['auth', 'role:editor|admin'])->group(function () {
-    Route::resource('movies', MovieController::class)->except(['index', 'show']); // si index és públic
-    Route::resource('actors', ActorController::class)->except(['index']);
-});
+
 
 // si vols protecció completa per a tot el resource:
 
