@@ -22,7 +22,7 @@ class ImportTMDbMovies extends Command
         $pages = $this->argument('pages');
 
         for ($i = 1; $i <= $pages; $i++) {
-            $movies = $this->tmdb->getPopularMovies($i);
+            $movies = $this->tmdb->getNowPlayingMovies($i);
 
             foreach ($movies as $data) {
                 $details = $this->tmdb->getMovieDetails($data['id']);

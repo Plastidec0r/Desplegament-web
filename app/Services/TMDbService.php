@@ -26,6 +26,18 @@ class TMDbService
         return $response->json()['results'] ?? [];
     }
 
+    public function getNowPlayingMovies(int $page = 1): array
+    {
+        $response = Http::get("{$this->baseUrl}movie/now_playing", [
+            'api_key' => $this->apiKey,
+            'language' => 'es-ES',
+            'page' => $page,
+            'region' => 'es',
+        ]);
+
+        return $response->json()['results'] ?? [];
+    }
+
     public function getMovieDetails(int $movieId): array
     {
         $response = Http::get("{$this->baseUrl}movie/{$movieId}", [
