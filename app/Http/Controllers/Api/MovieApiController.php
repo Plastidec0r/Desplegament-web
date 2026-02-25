@@ -17,14 +17,6 @@ class MovieApiController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Display the specified resource.
      */
     public function show($id)
@@ -32,6 +24,14 @@ class MovieApiController extends Controller
         return response()->json(Movie::findOrFail($id));
     }
 
+        /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+    
     /**
      * Update the specified resource in storage.
      */
